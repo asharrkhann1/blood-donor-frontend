@@ -60,6 +60,11 @@ async function apiRequest(path, { method = 'GET', query, body, auth = false, tok
   }
 
   if (!response.ok) {
+    if (response.status === 404 && !API_BASE_URL && !import.meta.env.DEV) {
+      throw new Error(
+        'Backend API URL is not configured. Set VITE_API_BASE_URL to your deployed backend URL in Vercel Environment Variables.'
+      )
+    }
     const message = payload?.error || `Request failed with status ${response.status}`
     throw new Error(message)
   }
