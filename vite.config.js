@@ -16,7 +16,7 @@ export default defineConfig({
         changeOrigin: true,
       },
       '/health': {
-        target: 'http://localhost:3000',
+        target: 'https://blood-donor-backend-brown.vercel.app/',
         changeOrigin: true,
       },
     },
