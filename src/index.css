@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-black: #090909;
+  --color-charcoal: #151515;
+  --color-card: #1C1C1C;
+  --color-grey: #A3A3A3;
+  --color-red: #E5092F;
+  --color-red-dark: #A90024;
+  --font-display: "Archivo Black", "Arial Black", Arial, sans-serif;
+  --font-sans: Arimo, Arial, sans-serif;
+  --animate-blink: blink 1.6s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: #090909;
+  color: #ffffff;
+}

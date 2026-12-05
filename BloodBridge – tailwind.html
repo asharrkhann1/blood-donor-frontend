@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BloodBridge – Save a life today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{
+  colors:{black:'#090909',charcoal:'#151515',card:'#1C1C1C',grey:'#A3A3A3',red:{DEFAULT:'#E5092F',dark:'#A90024'}},
+  fontFamily:{display:['"Archivo Black"','"Arial Black"','Arial','sans-serif'],sans:['Arimo','Arial','sans-serif']},
+  keyframes:{blink:{'50%':{opacity:'.25'}}},
+  animation:{blink:'blink 1.6s infinite'}
+}}};
+</script>
+</head>
+<body class="bg-black text-white font-sans text-base leading-6 pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]">
+<div class="max-w-[1200px] mx-auto px-6">
+
+  <nav aria-label="Main" class="flex items-center justify-between h-[72px]">
+    <a href="#top" class="flex items-center gap-2 font-display text-xl leading-7"><i class="size-3 bg-red rounded-[0_50%_50%_50%] -rotate-45"></i>BloodBridge</a>
+    <a href="#community" class="inline-flex items-center rounded-full border border-white/15 px-4 py-2 text-sm font-bold leading-5 transition hover:border-red">Become a donor</a>
+  </nav>
+
+  <header id="top" class="grid items-end gap-12 pt-12 pb-8 lg:pt-16 lg:grid-cols-[1.3fr_1fr]">
+    <h1 class="font-display text-[clamp(52px,9vw,112px)] leading-[.95] tracking-[-.02em]">Save a <em class="not-italic relative inline-block text-red after:absolute after:inset-x-[2%] after:-bottom-[.05em] after:h-[.07em] after:rounded-full after:bg-red after:opacity-40 after:content-['']">life</em> today</h1>
+    <div>
+      <p class="mb-6 max-w-[400px] text-lg leading-7 text-grey">Connect with verified blood donors across Karachi in minutes, when every minute matters.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#community" class="inline-flex items-center rounded-full border border-transparent bg-red px-6 py-4 font-bold leading-5 shadow-[0_0_0_1px_rgba(229,9,47,.35),0_0_24px_rgba(229,9,47,.16)] transition hover:bg-red-dark">Request blood</a>
+        <a href="#community" class="inline-flex items-center rounded-full border border-white/15 px-6 py-4 font-bold leading-5 transition hover:border-red">See who&rsquo;s nearby</a>
+      </div>
+      <div class="mt-6 flex items-center gap-2 text-sm text-grey"><span class="size-2 rounded-full bg-red animate-blink motion-reduce:animate-none"></span><span><b class="text-white">14 open requests</b> in Karachi right now</span></div>
+    </div>
+  </header>
+
+  <div aria-hidden="true" class="mt-8 mb-20 border-b border-white/[.08]">
+    <svg viewBox="0 0 1200 300" fill="none" class="block h-auto w-full overflow-visible">
+      <g id="cables" stroke="rgba(255,255,255,.15)" stroke-width="1"></g>
+      <path id="arc" d="M160 200Q600 -120 1040 200" stroke="#E5092F" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 200H1160" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+      <g transform="translate(160 200)"><circle r="40" fill="#1C1C1C" stroke="rgba(229,9,47,.35)" stroke-width="2"/><text y="6" text-anchor="middle" fill="#E5092F" font-size="20" font-family="Archivo Black,Arial Black,sans-serif">A+</text></g>
+      <g transform="translate(1040 200)"><circle r="40" fill="#E5092F"/><text y="6" text-anchor="middle" fill="#fff" font-size="20" font-family="Archivo Black,Arial Black,sans-serif">O−</text></g>
+      <g font-size="12" font-weight="700" letter-spacing="1.5" fill="#A3A3A3" font-family="Arimo,Arial,sans-serif">
+        <text x="160" y="268" text-anchor="middle">DONOR · GULSHAN-E-IQBAL</text>
+        <text x="1040" y="268" text-anchor="middle" fill="#fff">NEEDS BLOOD · AGA KHAN HOSPITAL</text>
+      </g>
+      <g><path d="M0 -12C0 -12 -8 -2 -8 3a8 8 0 0 0 16 0C8 -2 0 -12 0 -12Z" fill="#fff"/>
+        <animateMotion dur="4.5s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".5 0 .5 1"><mpath href="#arc"/></animateMotion>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="4.5s" repeatCount="indefinite"/></g>
+    </svg>
+  </div>
+
+  <section id="community" aria-labelledby="ct">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-6">
+      <h2 id="ct" class="font-display text-[clamp(32px,4.5vw,40px)] leading-[1.15]">Who needs blood.<br>Who can give it.</h2>
+      <p class="max-w-[380px] text-sm leading-[22px] text-grey">Requests on the left, ready donors on the right. Tap in to close the gap.</p>
+    </div>
+    <div class="grid items-start gap-12 lg:grid-cols-2 lg:gap-6">
+      <div>
+        <div class="mb-3 flex items-baseline justify-between border-b-2 border-red pb-4"><h3 class="font-display text-xl leading-7">Requests</h3><span class="text-xs font-bold uppercase leading-4 tracking-[.08em] text-grey">Newest first</span></div>
+        <ul id="requests"></ul>
+      </div>
+      <div>
+        <div class="mb-3 flex items-baseline justify-between border-b-2 border-white/15 pb-4"><h3 class="font-display text-xl leading-7">Donors</h3><span class="text-xs font-bold uppercase leading-4 tracking-[.08em] text-grey">Ready to give</span></div>
+        <ul id="donors"></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="mt-20 flex flex-wrap items-center justify-between gap-8 border-t border-white/[.08] py-16">
+    <h2 class="font-display text-[clamp(40px,7vw,72px)] leading-none">Every drop<br><span class="text-red">counts.</span></h2>
+    <a href="#top" class="inline-flex items-center rounded-full border border-transparent bg-red px-6 py-4 font-bold leading-5 shadow-[0_0_0_1px_rgba(229,9,47,.35),0_0_24px_rgba(229,9,47,.16)] transition hover:bg-red-dark">Become a donor</a>
+  </div>
+</div>
+<footer class="border-t border-white/[.08] py-6 text-xs leading-4 text-grey">
+  <div class="max-w-[1200px] mx-auto px-6 flex flex-wrap justify-between gap-4"><span>© 2026 BloodBridge · Karachi, Pakistan</span><span>Updated 5 minutes ago</span></div>
+</footer>
+
+<script>
+var cab="";
+for(var t=.06;t<.95;t+=.04){var x=160+880*t,y=200-640*t*(1-t);cab+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="200"/>';}
+document.getElementById("cables").innerHTML=cab;
+
+var ITEM='grid grid-cols-[52px_1fr] sm:grid-cols-[52px_1fr_auto] items-center gap-4 border-b border-white/[.08] py-4 last:border-b-0',
+ TILE='grid size-[52px] place-items-center rounded-xl border font-display text-base leading-none ',
+ BADGE='inline-flex h-[22px] shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-bold uppercase leading-none tracking-[.08em] whitespace-nowrap ',
+ BTN='inline-flex w-full sm:w-auto items-center justify-center rounded-full border px-4 py-2 text-sm font-bold leading-5 whitespace-nowrap transition ',
+ PRIMARY='border-transparent bg-red hover:bg-red-dark shadow-[0_0_0_1px_rgba(229,9,47,.35),0_0_24px_rgba(229,9,47,.16)]',
+ GHOST='border-white/15 hover:border-red';
+function badge(cls,label,blink){return '<span class="'+BADGE+cls+'"><i class="size-1.5 rounded-full bg-current'+(blink?' animate-blink motion-reduce:animate-none':'')+'"></i>'+label+'</span>';}
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+var R=[
+ {n:"Ayesha Khan",g:"O−",p:"Aga Khan Hospital",t:"5 min ago",need:3,got:1,u:1},
+ {n:"Bilal Ahmed",g:"A+",p:"Jinnah Hospital",t:"22 min ago",need:2,got:0,u:1},
+ {n:"Sana Malik",g:"B+",p:"Liaquat National",t:"1 hr ago",need:1,got:0},
+ {n:"Hamza Raza",g:"AB−",p:"Indus Hospital",t:"2 hrs ago",need:2,got:1},
+ {n:"Fatima Noor",g:"O+",p:"Ziauddin Hospital",t:"3 hrs ago",need:1,got:0}
+];
+var D=[
+ {n:"Usman Tariq",g:"A+",p:"Gulshan-e-Iqbal",d:90,l:"3 months ago"},
+ {n:"Mariam Siddiqui",g:"O−",p:"DHA Phase 6",d:150,l:"5 months ago"},
+ {n:"Zain Abbas",g:"B+",p:"North Nazimabad",d:120,l:"4 months ago"},
+ {n:"Hira Javed",g:"AB+",p:"Gulistan-e-Jauhar",d:28,l:"1 month ago"},
+ {n:"Daniyal Shah",g:"O+",p:"Clifton Block 5",d:180,l:"6 months ago"}
+];
+var NAME='<b class="truncate leading-6">',META='text-sm leading-[22px] text-grey truncate',SUB='mt-2 flex items-center gap-2 text-xs leading-4 text-grey';
+
+document.getElementById("requests").innerHTML=R.slice(0,5).map(function(r){
+ var pips="";for(var i=0;i<r.need;i++)pips+='<span class="size-[9px] -rotate-45 rounded-[0_50%_50%_50%] border '+(i<r.got?'border-red bg-red':'border-white/15')+'"></span>';
+ return '<li class="'+ITEM+'"><div class="'+TILE+(r.u?'border-red bg-red shadow-[0_0_24px_rgba(229,9,47,.35)]':'border-white/15 bg-card')+'">'+e(r.g)+'</div>'+
+ '<div class="min-w-0"><div class="flex items-center gap-2">'+NAME+e(r.n)+'</b>'+(r.u?badge('bg-red','Urgent',1):badge('border border-white/15 text-grey','Open'))+'</div>'+
+ '<div class="'+META+'">'+e(r.p)+' · '+e(r.t)+'</div>'+
+ '<div class="'+SUB+'"><span class="flex gap-1.5" aria-hidden="true">'+pips+'</span>'+r.got+' of '+r.need+' units found</div></div>'+
+ '<div class="col-span-2 sm:col-span-1"><a href="#" class="'+BTN+PRIMARY+'">I can donate</a></div></li>';
+}).join("");
+
+document.getElementById("donors").innerHTML=D.slice(0,5).map(function(d){
+ var ok=d.d>=56,w=Math.min(100,d.d/56*100);
+ return '<li class="'+ITEM+'"><div class="'+TILE+'border-red/35 bg-card text-red">'+e(d.g)+'</div>'+
+ '<div class="min-w-0"><div class="flex items-center gap-2">'+NAME+e(d.n)+'</b>'+(ok?badge('border border-red/35 bg-red/[.16] text-white [&>i]:bg-red','Available'):badge('border border-white/15 text-grey','Soon'))+'</div>'+
+ '<div class="'+META+'">'+e(d.p)+' · Donated '+e(d.l)+'</div>'+
+ '<div class="'+SUB+'"><span class="h-1 w-[88px] overflow-hidden rounded-full bg-white/[.08]" aria-hidden="true"><i class="block h-full bg-red" style="width:'+w+'%"></i></span>'+(ok?'Eligible to donate':'Eligible in '+(56-d.d)+' days')+'</div></div>'+
+ '<div class="col-span-2 sm:col-span-1"><a href="#" class="'+BTN+GHOST+'">Contact</a></div></li>';
+}).join("");
+</script>
+</body>
+</html>

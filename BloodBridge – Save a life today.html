@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BloodBridge – Save a life today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --black:#090909;--charcoal:#151515;--card:#1C1C1C;--red:#E5092F;--red-dark:#A90024;--white:#FFFFFF;--grey:#A3A3A3;
+  --w8:rgba(255,255,255,.08);--w15:rgba(255,255,255,.15);--r16:rgba(229,9,47,.16);--r35:rgba(229,9,47,.35);
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;--s16:64px;--s20:80px;
+  --rad-md:12px;--rad-lg:16px;--rad-xl:24px;--full:999px;
+  --display:"Archivo Black","Arial Black",Arial,sans-serif;--body:"Arimo",Arial,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--black);color:var(--white);font:400 16px/24px var(--body)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:700 16px/20px var(--body);padding:var(--s4) var(--s6);border-radius:var(--full);border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s,box-shadow .2s,border-color .2s}
+.btn:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.btn-primary{background:var(--red);box-shadow:0 0 0 1px var(--r35),0 0 24px var(--r16)}
+.btn-primary:hover{background:var(--red-dark)}
+.btn-ghost{border-color:var(--w15)}
+.btn-ghost:hover{border-color:var(--red)}
+.btn-sm{padding:var(--s2) var(--s4);font-size:14px;line-height:20px}
+
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font:20px/28px var(--display);display:flex;align-items:center;gap:var(--s2)}
+.logo i{width:12px;height:12px;background:var(--red);border-radius:0 50% 50% 50%;transform:rotate(-45deg)}
+
+/* hero */
+.top{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s12);align-items:end;padding:var(--s16) 0 var(--s8)}
+h1{font:clamp(52px,9vw,112px)/.95 var(--display);margin:0;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--red);position:relative;display:inline-block}
+h1 em::after{content:"";position:absolute;left:2%;right:2%;bottom:-.05em;height:.07em;background:var(--red);border-radius:var(--full);opacity:.4}
+.top p{font-size:18px;line-height:28px;color:var(--grey);margin:0 0 var(--s6);max-width:400px}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.live{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s6);font-size:14px;color:var(--grey)}
+.live b{color:var(--white)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.bridge{margin:var(--s8) 0 var(--s20);border-bottom:1px solid var(--w8)}
+.bridge svg{display:block;width:100%;height:auto;overflow:visible}
+.bridge text{font-family:var(--body)}
+@media (prefers-reduced-motion:reduce){.dot,.badge::before{animation:none}}
+
+/* community */
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s6);margin-bottom:var(--s8);flex-wrap:wrap}
+.sec-h h2{font:clamp(32px,4.5vw,40px)/1.15 var(--display);margin:0}
+.sec-h p{margin:0;color:var(--grey);max-width:380px;font-size:14px;line-height:22px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:start}
+.col-h{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:var(--s4);margin-bottom:var(--s3);border-bottom:2px solid var(--red)}
+.col:nth-child(2) .col-h{border-color:var(--w15)}
+.col-h h3{font:20px/28px var(--display);margin:0}
+.col-h span{font-size:12px;line-height:16px;color:var(--grey);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:52px 1fr auto;gap:var(--s4);align-items:center;padding:var(--s4) 0;border-bottom:1px solid var(--w8)}
+.item:last-child{border-bottom:0}
+.bt{width:52px;height:52px;border-radius:var(--rad-md);display:grid;place-items:center;font:16px/1 var(--display);background:var(--card);border:1px solid var(--w15);color:var(--white)}
+.bt.hot{background:var(--red);border-color:var(--red);box-shadow:0 0 24px var(--r35)}
+.bt.don{color:var(--red);border-color:var(--r35)}
+.l1{display:flex;align-items:center;gap:var(--s2);min-width:0}
+.l1 b{font-size:16px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l2{font-size:14px;line-height:22px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l3{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2);font-size:12px;line-height:16px;color:var(--grey)}
+.badge{flex:none;display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 10px;border-radius:var(--full);font:700 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-urgent{background:var(--red);color:var(--white)}
+.b-urgent::before{animation:blink 1.2s infinite}
+.b-open{border:1px solid var(--w15);color:var(--grey)}
+.b-ready{background:var(--r16);border:1px solid var(--r35);color:var(--white)}
+.b-ready::before{background:var(--red)}
+.b-soon{border:1px solid var(--w15);color:var(--grey)}
+.pips{display:flex;gap:6px}
+.pip{width:9px;height:9px;border-radius:0 50% 50% 50%;transform:rotate(-45deg);border:1px solid var(--w15)}
+.pip.f{background:var(--red);border-color:var(--red)}
+.meter{width:88px;height:4px;border-radius:var(--full);background:var(--w8);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red)}
+
+.close{display:flex;justify-content:space-between;align-items:center;gap:var(--s8);flex-wrap:wrap;margin-top:var(--s20);padding:var(--s16) 0;border-top:1px solid var(--w8)}
+.close h2{font:clamp(40px,7vw,72px)/1 var(--display);margin:0}
+.close h2 span{color:var(--red)}
+footer{border-top:1px solid var(--w8);padding:var(--s6) 0;color:var(--grey);font-size:12px;line-height:16px}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
+
+@media (max-width:960px){.top{grid-template-columns:1fr;padding-top:var(--s12)}.cols{grid-template-columns:1fr;gap:var(--s12)}}
+@media (max-width:560px){.item{grid-template-columns:52px 1fr}.item .act{grid-column:1/-1}.item .act .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="logo" href="#top"><i></i>BloodBridge</a>
+    <a class="btn btn-ghost btn-sm" href="#community">Become a donor</a>
+  </nav>
+
+  <header class="top" id="top">
+    <h1>Save a <em>life</em> today</h1>
+    <div>
+      <p>Connect with verified blood donors across Karachi in minutes, when every minute matters.</p>
+      <div class="cta"><a class="btn btn-primary" href="#community">Request blood</a><a class="btn btn-ghost" href="#community">See who&rsquo;s nearby</a></div>
+      <div class="live"><span class="dot"></span><span><b>14 open requests</b> in Karachi right now</span></div>
+    </div>
+  </header>
+
+  <div class="bridge" aria-hidden="true">
+    <svg viewBox="0 0 1200 300" fill="none">
+      <g id="cables" stroke="rgba(255,255,255,.15)" stroke-width="1"></g>
+      <path id="arc" d="M160 200Q600 -120 1040 200" stroke="#E5092F" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 200H1160" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+      <g transform="translate(160 200)"><circle r="40" fill="#1C1C1C" stroke="rgba(229,9,47,.35)" stroke-width="2"/><text y="6" text-anchor="middle" fill="#E5092F" font-size="20" font-weight="700" style="font-family:'Archivo Black','Arial Black',sans-serif">A+</text></g>
+      <g transform="translate(1040 200)"><circle r="40" fill="#E5092F"/><text y="6" text-anchor="middle" fill="#fff" font-size="20" style="font-family:'Archivo Black','Arial Black',sans-serif">O−</text></g>
+      <g font-size="12" font-weight="700" letter-spacing="1.5" fill="#A3A3A3">
+        <text x="160" y="268" text-anchor="middle">DONOR · GULSHAN-E-IQBAL</text>
+        <text x="1040" y="268" text-anchor="middle" fill="#fff">NEEDS BLOOD · AGA KHAN HOSPITAL</text>
+      </g>
+      <g><path d="M0 -12C0 -12 -8 -2 -8 3a8 8 0 0 0 16 0C8 -2 0 -12 0 -12Z" fill="#fff"/>
+        <animateMotion dur="4.5s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".5 0 .5 1"><mpath href="#arc"/></animateMotion>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="4.5s" repeatCount="indefinite"/></g>
+    </svg>
+  </div>
+
+  <section id="community" aria-labelledby="ct">
+    <div class="sec-h">
+      <h2 id="ct">Who needs blood.<br>Who can give it.</h2>
+      <p>Requests on the left, ready donors on the right. Tap in to close the gap.</p>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <div class="col-h"><h3>Requests</h3><span>Newest first</span></div>
+        <ul class="list" id="requests"></ul>
+      </div>
+      <div class="col">
+        <div class="col-h"><h3>Donors</h3><span>Ready to give</span></div>
+        <ul class="list" id="donors"></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="close">
+    <h2>Every drop<br><span>counts.</span></h2>
+    <a class="btn btn-primary" href="#top">Become a donor</a>
+  </div>
+</div>
+<footer><div class="wrap"><span>© 2026 BloodBridge · Karachi, Pakistan</span><span>Updated 5 minutes ago</span></div></footer>
+
+<script>
+var cab="";
+for(var t=.06;t<.95;t+=.04){var x=160+880*t,y=200-640*t*(1-t);cab+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="200"/>';}
+document.getElementById("cables").innerHTML=cab;
+var R=[
+ {n:"Ayesha Khan",g:"O−",p:"Aga Khan Hospital",t:"5 min ago",need:3,got:1,u:1},
+ {n:"Bilal Ahmed",g:"A+",p:"Jinnah Hospital",t:"22 min ago",need:2,got:0,u:1},
+ {n:"Sana Malik",g:"B+",p:"Liaquat National",t:"1 hr ago",need:1,got:0},
+ {n:"Hamza Raza",g:"AB−",p:"Indus Hospital",t:"2 hrs ago",need:2,got:1},
+ {n:"Fatima Noor",g:"O+",p:"Ziauddin Hospital",t:"3 hrs ago",need:1,got:0}
+];
+var D=[
+ {n:"Usman Tariq",g:"A+",p:"Gulshan-e-Iqbal",d:90,l:"3 months ago"},
+ {n:"Mariam Siddiqui",g:"O−",p:"DHA Phase 6",d:150,l:"5 months ago"},
+ {n:"Zain Abbas",g:"B+",p:"North Nazimabad",d:120,l:"4 months ago"},
+ {n:"Hira Javed",g:"AB+",p:"Gulistan-e-Jauhar",d:28,l:"1 month ago"},
+ {n:"Daniyal Shah",g:"O+",p:"Clifton Block 5",d:180,l:"6 months ago"}
+];
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+document.getElementById("requests").innerHTML=R.slice(0,5).map(function(r){
+ var pips="";for(var i=0;i<r.need;i++)pips+='<span class="pip'+(i<r.got?' f':'')+'"></span>';
+ return '<li class="item"><div class="bt'+(r.u?' hot':'')+'">'+e(r.g)+'</div>'+
+ '<div><div class="l1"><b>'+e(r.n)+'</b><span class="badge '+(r.u?'b-urgent">Urgent':'b-open">Open')+'</span></div>'+
+ '<div class="l2">'+e(r.p)+' · '+e(r.t)+'</div>'+
+ '<div class="l3"><span class="pips" aria-hidden="true">'+pips+'</span>'+r.got+' of '+r.need+' units found</div></div>'+
+ '<div class="act"><a class="btn btn-primary btn-sm" href="#">I can donate</a></div></li>';
+}).join("");
+document.getElementById("donors").innerHTML=D.slice(0,5).map(function(d){
+ var ok=d.d>=56,left=56-d.d,w=Math.min(100,d.d/56*100);
+ return '<li class="item"><div class="bt don">'+e(d.g)+'</div>'+
+ '<div><div class="l1"><b>'+e(d.n)+'</b><span class="badge '+(ok?'b-ready">Available':'b-soon">Soon')+'</span></div>'+
+ '<div class="l2">'+e(d.p)+' · Donated '+e(d.l)+'</div>'+
+ '<div class="l3"><span class="meter" aria-hidden="true"><i style="width:'+w+'%"></i></span>'+(ok?'Eligible to donate':'Eligible in '+left+' days')+'</div></div>'+
+ '<div class="act"><a class="btn btn-ghost btn-sm" href="#">Contact</a></div></li>';
+}).join("");
+</script>
+</body>
+</html>
